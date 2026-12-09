@@ -1,5 +1,5 @@
 build/
-**/build/
+notes/
 *.uf2
 *.elf
 *.bin
@@ -9,3 +9,4 @@ build/
 .vscode/
 .cache/
 *~
+
