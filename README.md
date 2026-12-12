@@ -95,11 +95,11 @@ Never consider a project complete just because the demo works. Before advancing,
 
   * **Phase B:** Replace the 8 LEDs with a single-digit 7-segment display and build a 0–9 counter controlled by a push button.
 
-* **Components:** 74HC595 IC, 8x LEDs, single-digit 7-segment display, 8x 220–330 ohm resistors, 1x push button.
+* **Components:** TI SN74HC595N (16-pin DIP, powered from Pico `3V3(OUT)`), 8x LEDs, 1x 5161AS single-digit 7-segment display (common-cathode, active-high segments), 8x 220–330 ohm resistors (one per LED/segment), 1x push button.
 
 * **C Concepts:** `uint8_t`, `const` lookup tables (`SEGMENT_MAP[10]`), bit extraction (`(byte >> i) & 1u`), splitting code into `.h`/`.c` with include guards, `static` file-scope helpers.
 
-* **Embedded Concepts:** Reading the 74HC595 datasheet (`DS`, `SHCP`, `STCP`, `OE`, `MR` pins and rising-edge latch timing), serial-to-parallel I/O expansion, IC total current limits, common-anode vs. common-cathode identification via multimeter.
+* **Embedded Concepts:** Reading the TI SN74HC595N datasheet (`SER` pin 14, `SRCLK` pin 11, `RCLK` pin 12, `OE` pin 13 active-low, `SRCLR` pin 10 active-low; rising-edge shift/latch timing), serial-to-parallel I/O expansion, 3.3V logic compatibility (power the SN74HC595N from Pico `3V3(OUT)`), output-drive limits (±35 mA absolute maximum per output and ±70 mA through VCC or GND; neither is a design target) and common-cathode 5161AS segment polarity (active-high).
 
 * **Pico SDK:** `pico/stdlib.h`, `hardware/gpio.h`, `pico/time.h` (`busy_wait_us()`). Bit-bang the 3-wire interface manually—do not use hardware SPI yet.
 
@@ -109,7 +109,7 @@ Never consider a project complete just because the demo works. Before advancing,
 
   - [ ] Display all 8 one-hot patterns and an 8-bit binary counter cleanly.
 
-  - [ ] Explain why the latch clock (`STCP`) hides intermediate shifted bits.
+  - [ ] Explain why the latch clock (`RCLK`) hides intermediate shifted bits.
 
   - [ ] Keep `shift_reg.h` and `shift_reg.c` completely decoupled from button/counter logic.
 
