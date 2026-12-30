@@ -1,4 +1,5 @@
 #include <pico/stdlib.h>
+#include <stdbool.h>
 
 #define BTN_PIN 14
 #define LED_PIN 15
@@ -16,12 +17,12 @@ int main(void)
     gpio_pull_up(BTN_PIN);
 
     for (;;) {
-        if (!gpio_get(BTN_PIN)) {
+        bool is_pressed = gpio_get(BTN_PIN) == 0;
+        if (is_pressed) {
             gpio_put(LED_PIN, 1);
         } else {
             gpio_put(LED_PIN, 0);
         }
-
         sleep_ms(10);
     }
 
