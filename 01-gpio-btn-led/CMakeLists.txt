@@ -15,4 +15,7 @@ target_compile_options(gpio_btn_led PRIVATE -Wall -Wextra)
 
 target_link_libraries(gpio_btn_led pico_stdlib)
 
+pico_enable_stdio_usb(gpio_btn_led 1)
+pico_enable_stdio_uart(gpio_btn_led 0)
+
 pico_add_extra_outputs(gpio_btn_led)
